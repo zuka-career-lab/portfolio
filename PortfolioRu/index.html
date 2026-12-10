@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>宮本和徳 ポートフォリオ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #ffffff;
+        --ink: #0a0a0a;
+        --ink-2: #3d3d3d;
+        --ink-3: #8a8a8a;
+        --line: #0a0a0a;
+        --hair: #d9d9d9;
+        --pill: #eeeeee;
+        --pill-ink: #0a0a0a;
+        --panel: #f6f6f6;
+        --dot: #c9c9c9;
+        --btn-bg: #0a0a0a;
+        --btn-ink: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0a0a;
+          --ink: #f5f5f5;
+          --ink-2: #c9c9c9;
+          --ink-3: #8a8a8a;
+          --line: #f5f5f5;
+          --hair: #2e2e2e;
+          --pill: #1e1e1e;
+          --pill-ink: #f5f5f5;
+          --panel: #141414;
+          --dot: #3a3a3a;
+          --btn-bg: #f5f5f5;
+          --btn-ink: #0a0a0a;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        line-height: 1.75;
+        font-size: 16px;
+      }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .dotfont { font-family: "DotGothic16", "Zen Kaku Gothic New", sans-serif; letter-spacing: .14em; }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+      .dotfield {
+        height: 54px;
+        background-image: radial-gradient(circle, var(--dot) 1.6px, transparent 1.7px);
+        background-size: 14px 14px;
+        background-position: center;
+      }
+      .dotfield.tall { height: 96px; }
+
+      header { padding: 40px 0 8px; }
+      .hero-label {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+        font-size: 13px; color: var(--ink-2);
+        border-bottom: 2px solid var(--line); padding-bottom: 14px;
+      }
+      h1 {
+        font-size: clamp(56px, 13vw, 118px);
+        font-weight: 900; line-height: 1.05; letter-spacing: .02em;
+        margin: 34px 0 6px;
+      }
+      .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 6px; padding: 0; list-style: none; }
+      .pills li {
+        background: var(--pill); color: var(--pill-ink);
+        border-radius: 999px; padding: 8px 18px;
+        font-size: 14px; font-weight: 500; line-height: 1.4;
+      }
+
+      section { padding: 64px 0 8px; }
+      .sec-head { border-top: 2px solid var(--line); padding-top: 18px; margin-bottom: 30px; }
+      .sec-no { font-size: 13px; color: var(--ink-3); display: block; margin-bottom: 6px; }
+      h2 { font-size: clamp(30px, 7vw, 44px); font-weight: 900; line-height: 1.3; margin: 0; }
+      .sec-sub { color: var(--ink-2); margin: 10px 0 0; max-width: 42em; }
+      h3.group { font-size: 15px; font-weight: 900; letter-spacing: .08em; margin: 38px 0 4px; }
+      h3.group:first-of-type { margin-top: 8px; }
+
+      .chron { border-bottom: 1px solid var(--hair); }
+      .chron-row {
+        display: grid; grid-template-columns: 108px 1fr; gap: 2px 16px;
+        padding: 15px 0 13px; border-top: 1px solid var(--hair);
+        align-items: baseline;
+      }
+      .chron .y { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+      .chron .ev { margin: 0; font-weight: 700; font-size: 16.5px; line-height: 1.6; }
+      .chron .note { grid-column: 2; margin: 0; color: var(--ink-3); font-size: 13.5px; line-height: 1.6; }
+      @media (min-width: 640px) {
+        .chron-row { grid-template-columns: 120px 1fr; gap: 2px 24px; }
+      }
+
+      .spec { border-bottom: 1px solid var(--hair); }
+      .spec-row {
+        display: grid; grid-template-columns: 1fr auto; gap: 4px 20px;
+        padding: 15px 0 13px; border-top: 1px solid var(--hair);
+        align-items: baseline;
+      }
+      .spec dt { color: var(--ink-2); font-size: 15px; }
+      .spec dd { margin: 0; text-align: right; }
+      .spec .val { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; font-size: clamp(19px, 5vw, 26px); letter-spacing: -.01em; white-space: nowrap; }
+      .spec .note { grid-column: 1 / -1; color: var(--ink-3); font-size: 13.5px; line-height: 1.6; }
+      @media (min-width: 640px) {
+        .spec-row { grid-template-columns: 200px 1fr; }
+        .spec .note { grid-column: 2; }
+        .spec dd { text-align: left; }
+      }
+
+      .chart-box { border: 2px solid var(--line); padding: 18px 14px 8px; }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .chart-note { font-size: 12.5px; color: var(--ink-3); margin: 10px 2px 14px; }
+      .pt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .pt-btn {
+        appearance: none; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+        border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 700;
+        cursor: pointer; min-height: 44px;
+      }
+      .pt-btn[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-ink); }
+      .pt-btn:focus-visible, .pt-dot:focus-visible { outline: 3px solid var(--ink-3); outline-offset: 2px; }
+      .pt-dot { cursor: pointer; }
+      .detail {
+        margin-top: 18px; background: var(--panel); padding: 24px 22px;
+      }
+      .detail .d-when { font-size: 13px; color: var(--ink-3); }
+      .detail h3 { font-size: clamp(21px, 5.4vw, 27px); font-weight: 900; margin: 4px 0 10px; line-height: 1.45; }
+      .detail p { margin: 0; color: var(--ink-2); }
+      .detail .d-meter { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--ink-3); }
+      .meter-track { flex: 1; height: 10px; background: var(--pill); position: relative; }
+      .meter-fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+
+      .episode { border-top: 1px solid var(--hair); padding: 30px 0 6px; display: grid; gap: 6px; }
+      .episode .e-no { font-size: 30px; line-height: 1; color: var(--ink-3); }
+      .episode h3 { font-size: clamp(22px, 5.6vw, 29px); font-weight: 900; margin: 2px 0 6px; line-height: 1.45; }
+      .episode p { margin: 0 0 10px; color: var(--ink-2); max-width: 44em; }
+      .episode blockquote {
+        margin: 8px 0 14px; padding: 0 0 0 18px; border-left: 3px solid var(--line);
+        font-weight: 700; color: var(--ink); font-size: 17px; line-height: 1.9;
+      }
+      @media (min-width: 720px) {
+        .episode { grid-template-columns: 84px 1fr; gap: 20px; }
+      }
+
+      .quote-big {
+        font-size: clamp(22px, 6vw, 32px); font-weight: 900; line-height: 1.8; margin: 0 0 8px;
+      }
+      .quote-src { color: var(--ink-3); font-size: 13.5px; margin: 0 0 30px; }
+      .two-col { display: grid; gap: 0; }
+      @media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1fr; gap: 40px; } }
+      .mini-list { list-style: none; margin: 0; padding: 0; }
+      .mini-list li { border-top: 1px solid var(--hair); padding: 13px 0; color: var(--ink-2); font-size: 15px; }
+      .mini-list li b { color: var(--ink); }
+
+      .parts { list-style: none; margin: 0; padding: 0; }
+      .parts li { border-top: 1px solid var(--hair); padding: 20px 0; display: grid; gap: 2px; }
+      .parts .p-name { font-weight: 900; font-size: 19px; }
+      .parts .p-name .mono { font-weight: 400; font-size: 13px; color: var(--ink-3); margin-left: 10px; letter-spacing: .06em; }
+      .parts p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .parts .p-status { font-size: 12.5px; color: var(--ink-3); }
+
+      .closing { background: var(--btn-bg); color: var(--btn-ink); margin-top: 72px; }
+      .closing .wrap { padding-top: 54px; padding-bottom: 54px; }
+      .closing .c-big { font-size: clamp(26px, 6.6vw, 40px); font-weight: 900; line-height: 1.7; margin: 0 0 14px; }
+      .closing p { margin: 0; opacity: .75; font-size: 14.5px; }
+      footer { padding: 26px 0 10px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="hero-label">
+          <span class="dotfont">KAZUNORI MIYAMOTO</span>
+          <span class="mono">PORTFOLIO</span>
+        </div>
+        <h1>宮本和徳</h1>
+        <ul class="pills">
+          <li>水戸在住</li>
+          <li>ミテモ株式会社（インソースグループ）</li>
+          <li>地域共創事業のプロジェクトマネージャー（PjM）</li>
+          <li>42 Tokyo 2027年春・入学予定</li>
+          <li>妻と二人暮らし（近居）</li>
+        </ul>
+      </header>
+    </div>
+
+    <div class="dotfield" aria-hidden="true"></div>
+
+    <div class="wrap">
+
+      <!-- ============ 01 CHRONOLOGY ============ -->
+      <section aria-labelledby="h-chron">
+        <div class="sec-head">
+          <span class="sec-no dotfont">01</span>
+          <h2 id="h-chron">年表</h2>
+          <p class="sec-sub">幼稚園から2027年の予定までを年月順に並べた。実績の数字はこの年表に置き、他の章では仕事の仕方と考え方を書く。</p>
+        </div>
+
+        <div class="chron">
+          <div class="chron-row"><span class="y">幼稚園</span><p class="ev">夢は「仙豆をつくること」</p><p class="note">ドラゴンボールの仙豆を本気で作りたかった。この夢が後の進路につながった。</p></div>
+          <div class="chron-row"><span class="y">小学校</span><p class="ev">先生から大学進学を勧められる</p><p class="note">仙豆をつくるなら大学へと言われ、大学進学を意識するようになった。</p></div>
+          <div class="chron-row"><span class="y">中学</span><p class="ev">塾の理科の先生から農学部を勧められる</p><p class="note">農学部を目指すようになった。</p></div>
+          <div class="chron-row"><span class="y">2016</span><p class="ev">高校2年 — 『スティール・ボール・ラン』初読</p><p class="note">ジャイロ・ツェペリに憧れて、マキネッタでコーヒーを淹れるようになった。ジョジョは後に全巻読んだ。</p></div>
+          <div class="chron-row"><span class="y">2019.04</span><p class="ev">名城大学 農学部生物資源学科に入学 — 入学初日に「仙豆はできない」</p><p class="note">第一志望は点数が届かず、第二志望の国立は不合格で、第三希望の大学に入った。品種改良で知られる教授から、入学初日に「仙豆はできない」と言われた。</p></div>
+          <div class="chron-row"><span class="y">大学時代</span><p class="ev">「学費全回収」を目標に掲げる</p><p class="note">私立の学費を親に払ってもらっていることが申し訳なくて立てた目標である。授業は最前列の真ん中で受け、掲示に出た課外活動にはすべて申し込み、コンサルティングの講義、新規事業開発、デザイン思考、マーケティングなどを学んだ。この時期、のちにRubato代表となる松上さんにもお世話になった。</p></div>
+          <div class="chron-row"><span class="y">2020.07–2022.03</span><p class="ev">トリイ株式会社で新規事業の立ち上げに携わる</p><p class="note">ヒアリング、企画、計画、商品づくり、テストプレイ、マーケティング、販売までを担った。実働は2人で、自動化のためのプログラミングは自主的に学んで使った。「爆速自由研究キット」の販売が実現し、現在も販売されている。販売数は計画に届かなかった。</p></div>
+          <div class="chron-row"><span class="y">2021.09–2023.03</span><p class="ev">八丈島での活動</p><p class="note">一人で現地に入り、一人で何とかすることと、仲間を増やして協力を得ながら進めることの両方を経験した。移管後も継続して開催されている。</p></div>
+          <div class="chron-row"><span class="y">2023.04</span><p class="ev">ミテモ株式会社（インソースグループ）に新卒入社</p><p class="note">2023年4月から9月は研修運営と新卒採用インターンシップの企画を担当した。インターンシップは学生が採用担当者を体験するワークショップで、2023年7月から毎月継続している。満足度は対面で10点中9.64点、オンラインで10点中8.41点であり、参加者の約57%が説明会への参加を希望した。就活サイトの人気インターンランキングでは2か月連続で2位となり、内定者も輩出した。</p></div>
+          <div class="chron-row"><span class="y">2024.10–2025.09</span><p class="ev">法人営業 — 新規顧客部門で売上1位、99件／約5,120万円</p><p class="note">新規の初回訪問を原則化し、件数を14件から58件に増やした。新規で550万円の大型案件も受注した。大手製薬メーカーの案件では関連書籍8冊を精読し、全体構想と8つのカリキュラムを提案した。失注したが、その姿勢が社長に評価され、後のプロダクトマネージャー（PdM）指名につながった。社長賞は通算3回で、殿堂入りした。</p></div>
+          <div class="chron-row"><span class="y">2025.10–2026.04</span><p class="ev">24歳で最年少プロダクトマネージャー（PdM）</p><p class="note">エンゲージメント領域のプロダクトマネージャー（PdM）を担当した。他のPdMはキャリア7年目以上であった。報告先は社長で、メンバーは年上の2名であった。チーム目標は約112%を達成した（受注6,160万円、担当41件のうち20件が新規）。仕事を一人で抱えてしまい、消耗した時期でもあった。</p></div>
+          <div class="chron-row"><span class="y">2026.04–2026.10</span><p class="ev">休職</p><p class="note">私傷病のため休職した。現在は主治医より就業に問題なしとの診断を受け、通常どおり勤務している。</p></div>
+          <div class="chron-row"><span class="y">2026.10–現在</span><p class="ev">地域共創事業のプロジェクトマネージャー（PjM）</p><p class="note">自治体が主催する人材育成・地域活性化事業の企画運営を担当している。和歌山では経営者向け研修と交流会、名古屋では学生の社会課題解決プログラム（3か月）、茨城では農村活性化プロデューサー育成講座（約6か月）を担当している。茨城の視察では自治体職員を含む12名を引率し、受講者満足度は100%であった（回答10名）。</p></div>
+          <div class="chron-row"><span class="y">2026.12</span><p class="ev">Rubato・松上さんに電話相談</p><p class="note">42 Tokyo入学と2027年10月入社の相談をして、前向きな返事と並行勤務の提案をもらった。</p></div>
+          <div class="chron-row"><span class="y">現在</span><p class="ev">現在の準備と学習</p><p class="note">キーボードはKeyball39を使っている。おさかなキーボード（32キー・大西配列・ZMK）は注文済みで到着待ちであり、プログラミング用に使う予定である。エディタはVS CodeからVimに移行中である。キャンパスでは拡張機能のない環境で使うこともあると聞いたためである。備えは、食料と水が2〜3週間分、Ankerのソーラー発電機とポータブル電源、カセットコンロとガス36本があり、熱源まで含めて1か月分ほどある。イタリア語をDuolingoの有料版で勉強中である（新婚旅行でヴェネツィアとナポリに行く予定）。ドイツ語は長期の課題である。</p></div>
+          <div class="chron-row"><span class="y">2027.04</span><p class="ev">42 Tokyo入学（予定）</p><p class="note">4月14日の入学式から約5.5か月、フルコミットで通う予定である。C言語から始めて、卒業後もプログラミングを学び続ける予定である。</p></div>
+          <div class="chron-row"><span class="y">2027.10</span><p class="ev">Rubato入社（予定）</p><p class="note">入社日は2027年10月1日の予定である。</p></div>
+        </div>
+      </section>
+
+      <!-- ============ 02 LIFELINE ============ -->
+      <section aria-labelledby="h-life">
+        <div class="sec-head">
+          <span class="sec-no dotfont">02</span>
+          <h2 id="h-life">ライフラインチャート</h2>
+          <p class="sec-sub">いつ何が起きたかを折れ線で示した。線の高さは、その時期の手応えを自分で付けた点数である。点か下のボタンを押すと、その時期の内容が表示される。</p>
+        </div>
+
+        <div class="chart-box">
+          <svg id="lifeline" viewBox="0 0 720 330" role="img" aria-label="宮本和徳のライフラインチャート。幼稚園から2027年までの転換期を結んだ折れ線グラフ"></svg>
+          <p class="chart-note">縦軸はその時期の手応え（自分の主観、100点満点）、横軸は年である。点数自体に根拠はない。起きた出来事は事実である。</p>
+        </div>
+
+        <div class="pt-btns" id="ptBtns" role="group" aria-label="転換期を選ぶ"></div>
+
+        <div class="detail" id="ptDetail" aria-live="polite">
+          <span class="d-when mono" id="dWhen"></span>
+          <h3 id="dTitle"></h3>
+          <p id="dBody"></p>
+          <div class="d-meter"><span>手応え</span><div class="meter-track"><div class="meter-fill" id="dFill"></div></div><span class="mono" id="dScore"></span></div>
+        </div>
+      </section>
+
+      <!-- ============ 03 WORK ============ -->
+      <section aria-labelledby="h-work">
+        <div class="sec-head">
+          <span class="sec-no dotfont">03</span>
+          <h2 id="h-work">仕事の仕方</h2>
+          <p class="sec-sub">実績の数字は年表に置いた。ここでは仕事の進め方を書く。</p>
+        </div>
+
+        <h3 class="group">大事にしていること</h3>
+        <ul class="parts">
+          <li>
+            <span class="p-name">顧客の課題に向き合い、変化が起きるまで担う</span>
+            <p>これまでに約200件の研修とインターンシップの企画に携わった。施策を決める人事と、実際に受ける現場の双方の話を聞き、合意をつくることを大事にしている。研修を届けて終わりにせず、現場で変化が起きるところまで担いたいと考えている。</p>
+          </li>
+          <li>
+            <span class="p-name">どんな仕事にも意義を見出し、対応できる領域を広げる</span>
+            <p>研修運営、法人営業、プロダクトマネージャー（PdM）、プロジェクトマネージャー（PjM）と役割が変わるたびに、必要なことを学んできた。運営のような表に出ない仕事も、現場を理解する機会だと考えている。対応できる領域を広げることで、総合戦闘力を高めていく。</p>
+          </li>
+        </ul>
+
+        <h3 class="group">活かせる経験</h3>
+        <ul class="parts">
+          <li>
+            <span class="p-name">研修の企画から効果検証まで一貫して担う</span>
+            <p>サービス企画、営業、運営、効果検証までを一気通貫で担当してきた。企画した本人が現場で受け手の反応を見て、次に直すところまで担える。</p>
+          </li>
+          <li>
+            <span class="p-name">フィードバックを受けて改善し続ける</span>
+            <p>小さく試して受け手の反応を見て直す進め方を繰り返してきた。研修の内容は4コマ漫画の形で事前に検証したこともある。アンケートでは満足度だけでなく、学んだことを職場で活用できそうかも測るようにした。日本ステリでは218名を対象に全10回の研修を行い、回ごとに反応を見て改善を重ねた。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ 04 RAW ============ -->
+      <section aria-labelledby="h-raw">
+        <div class="sec-head">
+          <span class="sec-no dotfont">04</span>
+          <h2 id="h-raw">原体験</h2>
+          <p class="sec-sub">仕事の実績だけでは分からない経緯を書く。</p>
+        </div>
+
+        <article class="episode">
+          <span class="e-no dotfont">01</span>
+          <div>
+            <h3>仙豆 — 幼稚園からの夢が、入学初日になくなったこと</h3>
+            <p>幼稚園の頃の夢は、ドラゴンボールの仙豆をつくることであった。小学校では先生から大学進学を勧められ、中学では塾の理科の先生から農学部を勧められた。そのまま農学部を目指した。</p>
+            <p>大学受験はうまくいかなかった。第一志望は点数が届かず、第二志望の国立は不合格で、第三希望の名城大学農学部生物資源学科に入った。品種改良で知られる教授に相談すれば仙豆ができると思っていたが、入学初日にその教授から言われた。</p>
+            <blockquote>「仙豆はできない」</blockquote>
+            <p>夢はそこでなくなった。代わりに「学費全回収」を目標にした。私立の学費を親に払ってもらっていることが申し訳なかったからである。授業は最前列の真ん中で受け、複数の教授に声をかけてもらって農場見学には学生3人の1人として同行した。英会話スペースや社会連携センター、掲示に出た課外活動にはすべて申し込んだ。お金につながりそうな機会には、できるだけ参加した。</p>
+            <p>大学2年（2020年）はコロナで大学に通えなくなり、アルバイトのシフトも減ったため、長期インターンを始めた。就活では、半年以上インターンした3社すべてから内定をもらい、その中からミテモを選んだ。仙豆は作れなかったが、教育の仕事なら何か変えられるかもしれないと思ったからである。</p>
+            <p>分からないことは、まずやってみて、あとで直すようにしている。</p>
+          </div>
+        </article>
+
+        <article class="episode">
+          <span class="e-no dotfont">02</span>
+          <div>
+            <h3>学生時代 — 総合戦闘力を高める</h3>
+            <p>学生時代の活動は、総合戦闘力を高めるための経験として捉えている。</p>
+            <p>八丈島では一人で現地に飛び込み、一人で何とかする力と、仲間を増やして協力を得ながら進めることの両方を経験した。トリイ株式会社ではヒアリングから販売まで幅広く担い、実働2人で回せるように自動化のプログラミングを自主的に学んだ。販売数は計画に届かなかったが、必要なことはゼロから学び、実践する進め方はこの時期に身についた。</p>
+          </div>
+        </article>
+
+        <article class="episode">
+          <span class="e-no dotfont">03</span>
+          <div>
+            <h3>仕事を一人で抱えてしまったこと</h3>
+            <p>プロダクトマネージャー（PdM）として年上のメンバー2人をまとめた時期、仕事を一人で抱えてしまうことが続いた。自分で抱えて、自分で困るという繰り返しであった。この繰り返しを防ぐことが、今の自分の課題だと考えている。</p>
+            <p>そのため会社選びでは、仕事内容と同じくらい、期待値をすり合わせる習慣があるか、困ったときに助けを求めることが評価される会社かを見ている。実際に困った経験があるからである。</p>
+          </div>
+        </article>
+
+        <article class="episode">
+          <span class="e-no dotfont">04</span>
+          <div>
+            <h3>組織再編 — 転職を始めたきっかけ</h3>
+            <p>ミテモの組織再編で地域共創事業の撤退が決まり、自分も2027年3〜4月までに転職先を決めることになった。事業が続くかどうかは自分の頑張りでは決まらないため、次は自分で選ぶことにした。</p>
+            <p>納得できない会社には行かず、一時的に無職になる方がよいと考えている。これが転職の条件の中で一番上にある。</p>
+          </div>
+        </article>
+
+        <article class="episode">
+          <span class="e-no dotfont">05</span>
+          <div>
+            <h3>高校2年で読んだ『スティール・ボール・ラン』</h3>
+            <p>ジョジョ第7部を初めて読んだのは高校2年生のときである。ジャイロ・ツェペリに憧れて、マキネッタでコーヒーを淹れるようになった。コーヒーを淹れ始めたきっかけはこれである。2026年11月に読み返して、ジャイロの父の言葉が残った。</p>
+            <blockquote>「男には地図が必要だ。荒野を渡り切る地図が」<br />「家族を最もだいじにすべきことが誇り」</blockquote>
+          </div>
+        </article>
+
+        <article class="episode">
+          <span class="e-no dotfont">06</span>
+          <div>
+            <h3>お金についての考え方</h3>
+            <p>お金は、モノやサービスと交換できるものだと考えている。</p>
+            <p>何でも安く手に入る状態がずっと続くとは限らない。そのときに貯金が減るのを見るだけではなく、自分でできることを増やしておきたいと考えている。家の木材や電気の修理、破れた衣服の修繕（ダーニングは志知龍之介さんに教わり、靴下を何足も直した）、野菜を作ることなどを少しずつやっている。木材はだいぶ使えるようになった。次はコンクリートとモルタルで、小さな試作から始める予定である。</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 05 PARTS ============ -->
+      <section aria-labelledby="h-parts">
+        <div class="sec-head">
+          <span class="sec-no dotfont">05</span>
+          <h2 id="h-parts">作っているもの</h2>
+          <p class="sec-sub">仕事とは別に、自分で作っているものである。</p>
+        </div>
+
+        <ul class="parts">
+          <li>
+            <span class="p-name">watch-me<span class="mono">FOCUS TIMER</span></span>
+            <p>自分用の集中タイマーである。映像や記録は端末の外に出さない作りにしている。顔は描かず、目はLEDブロック（Cozmo風）のドットで表示する。GitHub Pagesで公開している。</p>
+            <span class="p-status">状態：本体は実装済みである。目のデザイン6種類を設定で切り替えられる</span>
+          </li>
+          <li>
+            <span class="p-name">AutoCut<span class="mono">VIDEO EDITOR</span></span>
+            <p>自分用の動画編集ツールである。トークの無音部分のカット、台本からの定型動画の作成、Shorts用の切り取りという順番で作っている。音声認識とテロップは実装して実機で確認済みである。本体はすべてオープンソースで費用はかかっていない。音声認識はKaggleの無料GPU、校正はローカルのLLMを使っている。寝る前に処理を始めて朝に完成させる使い方もできている。</p>
+            <span class="p-status">状態：Phase 1は確認済みである。Phase 2と3はこれからである</span>
+          </li>
+          <li>
+            <span class="p-name">わがや電力<span class="mono">OFF-GRID SOLAR</span></span>
+            <p>Tender『わがや電力』の方法で、水戸の家に独立型のソーラー電源を作る計画である。Lv1は照明と通信を自分でまかなえるようにすること（2027年内）、Lv2は冷蔵庫を24時間動かせるようにすること（2028年内）である。決めていることは、実測する前に買わないこと、直流を優先すること、取り外せる形にすることである。監視用のモニターはESP32とシャント計測で自作する。まずPC上で計算だけを行うプログラムをVimとCで書くところから始める。</p>
+            <span class="p-status">状態：設計済みである。Step 0（シミュレータ）から開始する</span>
+          </li>
+          <li>
+            <span class="p-name">Gatekeeper<span class="mono">WIFI CSI SENSING</span></span>
+            <p>RuView（WiFi CSI）を使った、カメラなしの見守りと防犯の仕組みである。余ったスマホを道路側に置き、人の気配を検知したときだけカメラを起動して行動を分類する。不審な場合だけ最大3枚を端末内に保存し、7日で自動削除する。外部には送信しない。</p>
+            <span class="p-status">状態：プロトタイプ（Phase 0.5a）はローカルで完成している</span>
+          </li>
+          <li>
+            <span class="p-name">ライフログ<span class="mono">ANDROID APP</span></span>
+            <p>Androidアプリである。記録は自分でオンにしたときだけ行い、記録中はアプリを閉じても記録が続く。Stay判定の確認は21件中21件で問題なかった。</p>
+            <span class="p-status">状態：初回ビルドの確認と、実機で1日使うテストが残っている</span>
+          </li>
+          <li>
+            <span class="p-name">家族年表<span class="mono">TIMELINE</span></span>
+            <p>家族の将来について考えるために作っている年表である。</p>
+            <span class="p-status">状態：運用中である</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ 06 TASTE ============ -->
+      <section aria-labelledby="h-taste">
+        <div class="sec-head">
+          <span class="sec-no dotfont">06</span>
+          <h2 id="h-taste">趣味と好きなもの</h2>
+          <p class="sec-sub">趣味と、好きな本、映画、ゲーム、デザインを並べた。</p>
+        </div>
+        <dl class="spec">
+          <div class="spec-row"><dt>家庭菜園・庭の手入れ</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">雨水とソーラー電源の自動水やり装置を自作</span></dd><p class="note">作物ごとに必要な水量を調べて設計し、植物の生育を観察しながら改良を重ねている。庭の生態系を観察しながら手入れをしている。</p></div>
+          <div class="spec-row"><dt>コーヒー</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">豆や淹れ方を変えて味の違いを試す</span></dd><p class="note">本格的な道具と豆を持っており、友人や親戚にカフェラテを振る舞うことが好きである。</p></div>
+          <div class="spec-row"><dt>旅行</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">偶然の出会いと、地元の人との会話</span></dd><p class="note">旅先での偶然の出会いや、地元の方との会話を楽しんでいる。</p></div>
+          <div class="spec-row"><dt>小説</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">『傲慢と善良』『正欲』『何者』『イン・ザ・メガチャーチ』</span></dd><p class="note">普通の人や善良さ、物語が人を動かす仕組みを扱った小説が好きである。実用書では『レバレッジ・リーディング』『ファスト＆スロー』（Audibleで聴き直し中）が好きである。</p></div>
+          <div class="spec-row"><dt>映画・ドラマ</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">『インセプション』『マトリックス』『インターステラー』『ブレイキング・バッド』『地面師たち』『ひゃくえむ。』</span></dd><p class="note">時間や現実の仕組みを使った作品、詐欺や犯罪を扱った作品、一つのことに集中する人を描いた作品が好きである。</p></div>
+          <div class="spec-row"><dt>ゲーム</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">小島秀夫作品</span></dd><p class="note">最初に遊んだのは『メタルギアソリッド ピースウォーカー』である。今は『MGSV』を遊んでいる。Xで小島監督が聴いている曲をチェックしている。</p></div>
+          <div class="spec-row"><dt>デザイン</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">Nothing</span></dd><p class="note">色や装飾を少なくして、モノクロで余白を多く取るデザインが好きである。</p></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="closing">
+      <div class="wrap">
+        <p class="c-big">2030年までに揃えたいこと</p>
+        <p>宮本和徳。2030年までに、ある程度のお金、働き方の自由、転職先を選べる力、個人で稼げる力や仕組みの4つを揃えたいと考えている。</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <footer>
+        <span class="dotfont">KAZUNORI MIYAMOTO (R)</span>
+        <span class="mono">PORTFOLIO</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var points = [
+          { year: "幼稚園", label: "幼稚園 仙豆の夢", score: 65,
+            title: "夢は仙豆をつくること",
+            body: "幼稚園の頃の夢は、ドラゴンボールの仙豆をつくることであった。食べれば傷が治る、あの豆を本気で作りたいと思っていた。この夢が後の進路につながった。" },
+          { year: "中学", label: "中学 農学部へ", score: 60,
+            title: "先生の助言で農学部を志す",
+            body: "小学校では先生から「仙豆をつくるなら大学へ」と言われ、中学では塾の理科の先生から農学部を勧められた。農学部を目指すようになった。" },
+          { year: "2016", label: "2016 高2", score: 55,
+            title: "高校2年 — 『スティール・ボール・ラン』を読む",
+            body: "高校2年生でジョジョ第7部を初めて読んだ。ジャイロ・ツェペリに憧れて、マキネッタでコーヒーを淹れるようになった。ジャイロの父の言葉「男には地図が必要だ」は、今も覚えている。" },
+          { year: "2019.4", label: "2019 入学初日", score: 22,
+            title: "入学初日 — 「仙豆はできない」と言われる",
+            body: "第一志望は点数が届かず、第二志望の国立は不合格で、第三希望の名城大学農学部生物資源学科に入った。品種改良で知られる教授に相談すれば仙豆ができると思っていたが、入学初日にその教授から「仙豆はできない」と言われた。" },
+          { year: "大学", label: "大学 学費全回収", score: 78,
+            title: "「学費全回収」を目標にする",
+            body: "私立の学費を親に払ってもらっていることが申し訳なく、「学費全回収」を目標にした。授業は最前列の真ん中で受け、掲示に出た課外活動にはすべて申し込んだ。お金につながりそうな機会にはできるだけ参加した。この時期に、のちにRubato代表となる松上さんにもお世話になった。" },
+          { year: "学生時代", label: "学生時代 トリイと八丈島", score: 72,
+            title: "総合戦闘力を高める",
+            body: "トリイ株式会社ではヒアリングから販売まで担い、必要なプログラミングは自主的に学んだ。八丈島では一人で現地に入り、仲間を増やして協力を得ながら進めた。学生時代の活動は、総合戦闘力を高めるための経験として捉えている。" },
+          { year: "2023", label: "2023 入社", score: 66,
+            title: "ミテモに新卒入社",
+            body: "2023年4月、ミテモ株式会社（インソースグループ）に入社した。仙豆は作れなかったが、教育の仕事なら何か変えられるかもしれないと思い、選んだ。最初は研修運営と新卒採用インターンシップの企画を担当した。" },
+          { year: "2024–25", label: "2024–25 法人営業", score: 88,
+            title: "法人営業を担当する",
+            body: "法人研修の法人営業を担当した。施策を決める人事と受ける現場の双方の話を聞き、合意をつくることを大事にした。大手製薬メーカーの案件は失注したが、その姿勢が社長に評価され、後のプロダクトマネージャー（PdM）指名につながった。" },
+          { year: "2025–26", label: "2025–26 最年少PdM", score: 74,
+            title: "最年少プロダクトマネージャー（PdM）になる",
+            body: "エンゲージメント領域のプロダクトマネージャー（PdM）を担当した。報告先は社長で、メンバーは年上の2名であった。仕事を一人で抱えてしまい、消耗した時期でもあった。" },
+          { year: "2026", label: "2026 休職と復帰", score: 40,
+            title: "休職し、復帰する",
+            body: "私傷病のため2026年4月から10月まで休職した。現在は主治医より就業に問題なしとの診断を受け、通常どおり勤務している。復帰後は地域共創事業のプロジェクトマネージャー（PjM）を担当している。" },
+          { year: "2026.12", label: "2026 相談", score: 68,
+            title: "Rubatoと42について相談する",
+            body: "松上さんに電話で相談した。42 Tokyo入学（2027年春）と、入社を2027年10月にすることについて、前向きな返事と並行勤務の提案をもらった。" },
+          { year: "2027", label: "2027 42と入社", score: 80,
+            title: "42 Tokyo入学とRubato入社（予定）",
+            body: "2027年4月14日の入学式から約5.5か月、42 Tokyoにフルコミットで通う予定である。その後、10月1日にRubatoに入社する予定である。C言語から始めて、卒業後もプログラミングを学び続ける予定である。ここはまだ予定である。" }
+        ];
+
+        var svg = document.getElementById("lifeline");
+        var btns = document.getElementById("ptBtns");
+        var NS = "http://www.w3.org/2000/svg";
+        var W = 720, H = 330, PL = 46, PR = 20, PT = 26, PB = 44;
+        var iw = W - PL - PR, ih = H - PT - PB;
+        function X(i) { return PL + (iw * i) / (points.length - 1); }
+        function Y(s) { return PT + ih * (1 - s / 100); }
+        function el(name, attrs) {
+          var e = document.createElementNS(NS, name);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          return e;
+        }
+        var ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#0a0a0a";
+        var hair = getComputedStyle(document.documentElement).getPropertyValue("--hair").trim() || "#d9d9d9";
+        var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#ffffff";
+
+        [0, 50, 100].forEach(function (v) {
+          svg.appendChild(el("line", { x1: PL, x2: W - PR, y1: Y(v), y2: Y(v), stroke: hair, "stroke-width": 1, "stroke-dasharray": "3 5" }));
+          var t = el("text", { x: PL - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#8a8a8a", "font-family": "monospace" });
+          t.textContent = v; svg.appendChild(t);
+        });
+        var d = points.map(function (p, i) { return (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(p.score).toFixed(1); }).join(" ");
+        svg.appendChild(el("path", { d: d, fill: "none", stroke: ink, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+        points.forEach(function (p, i) {
+          var g = el("g", { "class": "pt-dot", tabindex: 0, role: "button", "aria-label": p.label + "：" + p.title });
+          g.appendChild(el("circle", { cx: X(i), cy: Y(p.score), r: 16, fill: "transparent" }));
+          var c = el("circle", { cx: X(i), cy: Y(p.score), r: 6.5, fill: bg, stroke: ink, "stroke-width": 2.5, "data-dot": i });
+          g.appendChild(c);
+          var t = el("text", { x: X(i), y: H - 18, "text-anchor": "middle", "font-size": 12.5, fill: ink, "font-weight": 700 });
+          t.textContent = p.year; g.appendChild(t);
+          var s = el("text", { x: X(i), y: Y(p.score) - 14, "text-anchor": "middle", "font-size": 12, fill: "#8a8a8a", "font-family": "monospace" });
+          s.textContent = p.score; g.appendChild(s);
+          g.addEventListener("click", function () { select(i, true); });
+          g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(i, true); } });
+          svg.appendChild(g);
+        });
+
+        var btnEls = points.map(function (p, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "pt-btn"; b.textContent = p.label;
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { select(i, true); });
+          btns.appendChild(b);
+          return b;
+        });
+
+        var dots = svg.querySelectorAll("[data-dot]");
+        function select(i, scroll) {
+          var p = points[i];
+          document.getElementById("dWhen").textContent = p.label.toUpperCase();
+          document.getElementById("dTitle").textContent = p.title;
+          document.getElementById("dBody").textContent = p.body;
+          document.getElementById("dFill").style.width = p.score + "%";
+          document.getElementById("dScore").textContent = p.score + " / 100";
+          btnEls.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+          dots.forEach(function (c, j) { c.setAttribute("fill", j === i ? ink : bg); c.setAttribute("r", j === i ? 8.5 : 6.5); });
+        }
+        select(3, false);
+      })();
+    </script>
+  </body>
+</html>
