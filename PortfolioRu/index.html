@@ -85,7 +85,10 @@
         font-size: 14px; font-weight: 500; line-height: 1.4;
       }
 
-      section { padding: 64px 0 8px; }
+      .jump-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 6px; padding: 0; list-style: none; }
+      .jump-nav a { display: inline-block; border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
+      .jump-nav a:hover { background: var(--btn-bg); color: var(--btn-ink); }
+      section { padding: 64px 0 8px; scroll-margin-top: 16px; }
       .sec-head { border-top: 2px solid var(--line); padding-top: 18px; margin-bottom: 30px; }
       .sec-no { font-size: 13px; color: var(--ink-3); display: block; margin-bottom: 6px; }
       h2 { font-size: clamp(30px, 7vw, 44px); font-weight: 900; line-height: 1.3; margin: 0; }
@@ -197,6 +200,15 @@
           <li>ミテモ株式会社（インソースグループ）</li>
           <li>地域共創事業のプロジェクトマネージャー（PjM）</li>
         </ul>
+        <nav aria-label="各セクションへのジャンプ">
+          <ul class="jump-nav">
+            <li><a href="#h-chron">01 年表</a></li>
+            <li><a href="#h-work">02 仕事の仕方</a></li>
+            <li><a href="#h-senzu">03 仙豆</a></li>
+            <li><a href="#h-links">04 実績URL一覧</a></li>
+            <li><a href="#h-taste">05 趣味と好きなもの</a></li>
+          </ul>
+        </nav>
       </header>
     </div>
 
@@ -217,7 +229,7 @@
           <div class="chron-row"><span class="y">小学校</span><p class="ev">先生から大学進学を勧められる</p><p class="note">仙豆をつくるなら大学へと言われ、大学進学を意識するようになった。</p></div>
           <div class="chron-row"><span class="y">中学</span><p class="ev">塾の理科の先生から農学部を勧められる</p><p class="note">農学部を目指すようになった。</p></div>
           <div class="chron-row"><span class="y">2019.04</span><p class="ev">名城大学 農学部生物資源学科に入学 — 入学初日に「仙豆はできない」</p><p class="note">第一志望は点数が届かず、第二志望の国立は不合格で、第三希望の大学に入った。品種改良で知られる教授から、入学初日に「仙豆はできない」と言われた。</p></div>
-          <div class="chron-row"><span class="y">大学時代</span><p class="ev">「学費全回収」を目標に掲げる</p><p class="note">私立の学費を親に払ってもらっていることが申し訳なくて立てた目標である。授業は最前列の真ん中で受け、掲示に出た課外活動にはすべて申し込み、コンサルティングの講義、新規事業開発、デザイン思考、マーケティングなどを学んだ。この時期、のちにRubato代表となる松上さんにもお世話になった。</p></div>
+          <div class="chron-row"><span class="y">大学時代</span><p class="ev">「学費全回収」を目標に掲げる</p><p class="note">私立の学費を親に払ってもらっていることが申し訳なくて立てた目標である。授業は最前列の真ん中で受け、掲示に出た課外活動にはすべて申し込み、コンサルティングの講義、新規事業開発、デザイン思考、マーケティングなどを学んだ。</p></div>
           <div class="chron-row"><span class="y">2020.07–2022.03</span><p class="ev">トリイ株式会社で新規事業の立ち上げに携わる</p><p class="note">ヒアリング、企画、計画、商品づくり、テストプレイ、マーケティング、販売までを担った。実働は2人で、自動化のためのプログラミングは自主的に学んで使った。「爆速自由研究キット」の販売が実現し、現在も販売されている。販売数は計画に届かなかった。</p></div>
           <div class="chron-row"><span class="y">2021.09–2023.03</span><p class="ev">八丈島での活動</p><p class="note">一人で現地に入り、一人で何とかすることと、仲間を増やして協力を得ながら進めることの両方を経験した。移管後も継続して開催されている。</p></div>
           <div class="chron-row"><span class="y">2023.04</span><p class="ev">ミテモ株式会社（インソースグループ）に新卒入社</p><p class="note">2023年4月から9月は研修運営と新卒採用インターンシップの企画を担当した。インターンシップは学生が採用担当者を体験するワークショップで、2023年7月から毎月継続している。満足度は対面で10点中9.64点、オンラインで10点中8.41点であり、参加者の約57%が説明会への参加を希望した。就活サイトの人気インターンランキングでは2か月連続で2位となり、内定者も輩出した。</p></div>
@@ -286,7 +298,7 @@
         <div class="sec-head">
           <span class="sec-no dotfont">04</span>
           <h2 id="h-links">実績URL一覧</h2>
-          <p class="sec-sub">担当した事例や取り組みが取り上げられた記事の一覧である。</p>
+          <p class="sec-sub">担当した事例や取り組みが取り上げられた記事の一覧。</p>
         </div>
         <ul class="parts">
           <li><span class="p-name"><a href="https://www.mitemo.co.jp/case/dynamics-design/purpose-driven-management/purpose-and-philosophy-development/5776/">組織のビジョンをつくるワークショップ研修事例（日本ステリ株式会社）</a></span><p>中堅社員218名を対象に全10回実施。SWOT分析と対話を通じて、会社のビジョンと自分の役割を捉え直し、横のつながりと一体感を醸成するワークショップを設計・運営した。</p><p>ミテモ 事例記事</p></li>
@@ -314,7 +326,7 @@
           <div class="spec-row"><dt>家庭菜園・庭の手入れ</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">雨水とソーラー電源の自動水やり装置を自作</span></dd><p class="note">作物ごとに必要な水量を調べて設計し、植物の生育を観察しながら改良を重ねている。庭の生態系を観察しながら手入れをしている。</p></div>
           <div class="spec-row"><dt>コーヒー</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">豆や淹れ方を変えて味の違いを試す</span></dd><p class="note">本格的な道具と豆を持っており、友人や親戚にカフェラテを振る舞うことが好きである。</p></div>
           <div class="spec-row"><dt>旅行</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">その土地ならではの地形や風土、文化に触れながら、地元の方との会話を楽しんでいます。山や海、気候といった環境が人々の暮らしや仕事を形づくり、やがてその土地の価値観になっていく。そのつながりを肌で感じるたびに、自分の当たり前が相対化され、新しい視点を得られることが旅の醍醐味です。</span></dd></div>
-          <div class="spec-row"><dt>小説</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">『傲慢と善良』『正欲』『何者』『イン・ザ・メガチャーチ』</span></dd><p class="note">普通の人や善良さ、物語が人を動かす仕組みを扱った小説が好きである。実用書では『レバレッジ・リーディング』『ファスト＆スロー』（Audibleで聴き直し中）が好きである。</p></div>
+          <div class="spec-row"><dt>書籍</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px; line-height:1.9;">『傲慢と善良』（辻村深月）<br>『正欲』（朝井リョウ）<br>『何者』（朝井リョウ）<br>『イン・ザ・メガチャーチ』（朝井リョウ）<br>『レバレッジ・リーディング』（本田直之）<br>『ファスト＆スロー』（ダニエル・カーネマン）</span></dd></div>
           <div class="spec-row"><dt>映画・ドラマ</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">『インセプション』『マトリックス』『インターステラー』『ブレイキング・バッド』『地面師たち』『ひゃくえむ。』</span></dd><p class="note">時間や現実の仕組みを使った作品、詐欺や犯罪を扱った作品、一つのことに集中する人を描いた作品が好きである。</p></div>
           <div class="spec-row"><dt>ゲーム</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">小島秀夫作品</span></dd><p class="note">最初に遊んだのは『メタルギアソリッド ピースウォーカー』である。今は『MGSV』を遊んでいる。Xで小島監督が聴いている曲をチェックしている。</p></div>
         </dl>
