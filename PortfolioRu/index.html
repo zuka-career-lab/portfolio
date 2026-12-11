@@ -177,6 +177,10 @@
       .closing .wrap { padding-top: 54px; padding-bottom: 54px; }
       .closing .c-big { font-size: clamp(26px, 6.6vw, 40px); font-weight: 900; line-height: 1.7; margin: 0 0 14px; }
       .closing p { margin: 0; opacity: .75; font-size: 14.5px; }
+      .senzu-toggle { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+      .senzu-toggle summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+      .senzu-body { margin-top: 14px; }
+      .senzu-body blockquote { margin: 14px 0; padding-left: 16px; border-left: 3px solid var(--ink); font-weight: 700; }
       footer { padding: 26px 0 10px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
     </style>
   </head>
@@ -192,8 +196,6 @@
           <li>水戸在住</li>
           <li>ミテモ株式会社（インソースグループ）</li>
           <li>地域共創事業のプロジェクトマネージャー（PjM）</li>
-          <li>42 Tokyo 2027年春・入学予定</li>
-          <li>妻と二人暮らし（近居）</li>
         </ul>
       </header>
     </div>
@@ -207,7 +209,7 @@
         <div class="sec-head">
           <span class="sec-no dotfont">01</span>
           <h2 id="h-chron">年表</h2>
-          <p class="sec-sub">幼稚園から2027年の予定までを年月順に並べた。実績の数字はこの年表に置き、他の章では仕事の仕方と考え方を書く。</p>
+          <p class="sec-sub">幼稚園から現在までを年月順に並べた。実績の数字はこの年表に置き、他の章では仕事の仕方と考え方を書く。</p>
         </div>
 
         <div class="chron">
@@ -223,10 +225,6 @@
           <div class="chron-row"><span class="y">2025.10–2026.04</span><p class="ev">24歳で最年少プロダクトマネージャー（PdM）</p><p class="note">エンゲージメント領域のプロダクトマネージャー（PdM）を担当した。他のPdMはキャリア7年目以上であった。報告先は社長で、メンバーは年上の2名であった。チーム目標は約112%を達成した（受注6,160万円、担当41件のうち20件が新規）。仕事を一人で抱えてしまい、消耗した時期でもあった。</p></div>
           <div class="chron-row"><span class="y">2026.04–2026.10</span><p class="ev">休職</p><p class="note">私傷病のため休職した。現在は主治医より就業に問題なしとの診断を受け、通常どおり勤務している。</p></div>
           <div class="chron-row"><span class="y">2026.10–現在</span><p class="ev">地域共創事業のプロジェクトマネージャー（PjM）</p><p class="note">自治体が主催する人材育成・地域活性化事業の企画運営を担当している。和歌山では経営者向け研修と交流会、名古屋では学生の社会課題解決プログラム（3か月）、茨城では農村活性化プロデューサー育成講座（約6か月）を担当している。茨城の視察では自治体職員を含む12名を引率し、受講者満足度は100%であった（回答10名）。</p></div>
-          <div class="chron-row"><span class="y">2026.12</span><p class="ev">Rubato・松上さんに電話相談</p><p class="note">42 Tokyo入学と2027年10月入社の相談をして、前向きな返事と並行勤務の提案をもらった。</p></div>
-          <div class="chron-row"><span class="y">現在</span><p class="ev">現在の準備と学習</p><p class="note">キーボードはKeyball39を使っている。おさかなキーボード（32キー・大西配列・ZMK）は注文済みで到着待ちであり、プログラミング用に使う予定である。エディタはVS CodeからVimに移行中である。キャンパスでは拡張機能のない環境で使うこともあると聞いたためである。備えは、食料と水が2〜3週間分、Ankerのソーラー発電機とポータブル電源、カセットコンロとガス36本があり、熱源まで含めて1か月分ほどある。イタリア語をDuolingoの有料版で勉強中である（新婚旅行でヴェネツィアとナポリに行く予定）。ドイツ語は長期の課題である。</p></div>
-          <div class="chron-row"><span class="y">2027.04</span><p class="ev">42 Tokyo入学（予定）</p><p class="note">4月14日の入学式から約5.5か月、フルコミットで通う予定である。C言語から始めて、卒業後もプログラミングを学び続ける予定である。</p></div>
-          <div class="chron-row"><span class="y">2027.10</span><p class="ev">Rubato入社（予定）</p><p class="note">入社日は2027年10月1日の予定である。</p></div>
         </div>
       </section>
 
@@ -286,18 +284,15 @@
         </ul>
       </section>
 
-      <!-- ============ 04 RAW ============ -->
-      <section aria-labelledby="h-raw">
+      <!-- ============ 04 SENZU ============ -->
+      <section aria-labelledby="h-senzu">
         <div class="sec-head">
           <span class="sec-no dotfont">04</span>
-          <h2 id="h-raw">原体験</h2>
-          <p class="sec-sub">仕事の実績だけでは分からない経緯を書く。</p>
+          <h2 id="h-senzu">仙豆</h2>
         </div>
-
-        <article class="episode">
-          <span class="e-no dotfont">01</span>
-          <div>
-            <h3>仙豆 — 幼稚園からの夢が、入学初日になくなったこと</h3>
+        <details class="senzu-toggle">
+          <summary>仙豆 — 幼稚園からの夢が、入学初日になくなったこと</summary>
+          <div class="senzu-body">
             <p>もともとトマトが嫌いだった。5歳の頃、トマトを残そうとして母にこっぴどく叱られた。理由は「アフリカの子たちは食べるものがなくて苦しんでいる。なのにあなたが残すことは許されない」というものであった。そのとき「アフリカの子たちがおなかいっぱいになれば、僕はトマトを食べなくてもいいし、平和になる」と思った。たまたまテレビでドラゴンボールを見ていて仙豆が出てきたときに「これだ。アフリカでも育つ仙豆があれば、僕はトマトを食べなくてもいい」と思った。幼稚園の頃からの夢は、ドラゴンボールの仙豆をつくることであった。</p>
             <p>小学校では先生から大学進学を勧められ、中学では塾の理科の先生から農学部を勧められた。そのまま農学部を目指した。</p>
             <p>大学受験はうまくいかなかった。第一志望は点数が届かず、第二志望の国立は不合格で、第三希望の名城大学農学部生物資源学科に入った。品種改良で知られる教授に相談すれば仙豆ができると思っていたが、入学初日にその教授から言われた。</p>
@@ -306,84 +301,30 @@
             <p>大学2年（2020年）はコロナで大学に通えなくなり、アルバイトのシフトも減ったため、長期インターンを始めた。就活では、半年以上インターンした3社すべてから内定をもらい、その中からミテモを選んだ。仙豆は作れなかったが、教育の仕事なら何か変えられるかもしれないと思ったからである。</p>
             <p>分からないことは、まずやってみて、あとで直すようにしている。</p>
           </div>
-        </article>
-
-        <article class="episode">
-          <span class="e-no dotfont">02</span>
-          <div>
-            <h3>学生時代 — 総合戦闘力を高める</h3>
-            <p>学生時代の活動は、総合戦闘力を高めるための経験として捉えている。</p>
-            <p>八丈島では一人で現地に飛び込み、一人で何とかする力と、仲間を増やして協力を得ながら進めることの両方を経験した。トリイ株式会社ではヒアリングから販売まで幅広く担い、実働2人で回せるように自動化のプログラミングを自主的に学んだ。販売数は計画に届かなかったが、必要なことはゼロから学び、実践する進め方はこの時期に身についた。</p>
-          </div>
-        </article>
-
-        <article class="episode">
-          <span class="e-no dotfont">03</span>
-          <div>
-            <h3>仕事を一人で抱えてしまったこと</h3>
-            <p>プロダクトマネージャー（PdM）として年上のメンバー2人をまとめた時期、仕事を一人で抱えてしまうことが続いた。自分で抱えて、自分で困るという繰り返しであった。この繰り返しを防ぐことが、今の自分の課題だと考えている。</p>
-            <p>そのため会社選びでは、仕事内容と同じくらい、期待値をすり合わせる習慣があるか、困ったときに助けを求めることが評価される会社かを見ている。実際に困った経験があるからである。</p>
-          </div>
-        </article>
-
-        <article class="episode">
-          <span class="e-no dotfont">04</span>
-          <div>
-            <h3>組織再編 — 転職を始めたきっかけ</h3>
-            <p>ミテモの組織再編で地域共創事業の撤退が決まり、自分も2027年3〜4月までに転職先を決めることになった。事業が続くかどうかは自分の頑張りでは決まらないため、次は自分で選ぶことにした。</p>
-            <p>納得できない会社には行かず、一時的に無職になる方がよいと考えている。これが転職の条件の中で一番上にある。</p>
-          </div>
-        </article>
-
-        <article class="episode">
-          <span class="e-no dotfont">05</span>
-          <div>
-            <h3>お金についての考え方</h3>
-            <p>お金は、モノやサービスと交換できるものだと考えている。</p>
-            <p>何でも安く手に入る状態がずっと続くとは限らない。そのときに貯金が減るのを見るだけではなく、自分でできることを増やしておきたいと考えている。家の木材や電気の修理、破れた衣服の修繕（ダーニングは志知龍之介さんに教わり、靴下を何足も直した）、野菜を作ることなどを少しずつやっている。木材はだいぶ使えるようになった。次はコンクリートとモルタルで、小さな試作から始める予定である。</p>
-          </div>
-        </article>
+        </details>
       </section>
 
-      <!-- ============ 05 PARTS ============ -->
-      <section aria-labelledby="h-parts">
+      <!-- ============ 05 LINKS ============ -->
+      <section aria-labelledby="h-links">
         <div class="sec-head">
           <span class="sec-no dotfont">05</span>
-          <h2 id="h-parts">作っているもの</h2>
-          <p class="sec-sub">仕事とは別に、自分で作っているものである。</p>
+          <h2 id="h-links">実績URL一覧</h2>
+          <p class="sec-sub">公開しているものの一覧である。</p>
         </div>
-
         <ul class="parts">
-          <li>
-            <span class="p-name">watch-me<span class="mono">FOCUS TIMER</span></span>
-            <p>自分用の集中タイマーである。映像や記録は端末の外に出さない作りにしている。顔は描かず、目はLEDブロック（Cozmo風）のドットで表示する。GitHub Pagesで公開している。</p>
-            <span class="p-status">状態：本体は実装済みである。目のデザイン6種類を設定で切り替えられる</span>
-          </li>
-          <li>
-            <span class="p-name">AutoCut<span class="mono">VIDEO EDITOR</span></span>
-            <p>自分用の動画編集ツールである。トークの無音部分のカット、台本からの定型動画の作成、Shorts用の切り取りという順番で作っている。音声認識とテロップは実装して実機で確認済みである。本体はすべてオープンソースで費用はかかっていない。音声認識はKaggleの無料GPU、校正はローカルのLLMを使っている。寝る前に処理を始めて朝に完成させる使い方もできている。</p>
-            <span class="p-status">状態：Phase 1は確認済みである。Phase 2と3はこれからである</span>
-          </li>
-          <li>
-            <span class="p-name">わがや電力<span class="mono">OFF-GRID SOLAR</span></span>
-            <p>Tender『わがや電力』の方法で、水戸の家に独立型のソーラー電源を作る計画である。Lv1は照明と通信を自分でまかなえるようにすること（2027年内）、Lv2は冷蔵庫を24時間動かせるようにすること（2028年内）である。決めていることは、実測する前に買わないこと、直流を優先すること、取り外せる形にすることである。監視用のモニターはESP32とシャント計測で自作する。まずPC上で計算だけを行うプログラムをVimとCで書くところから始める。</p>
-            <span class="p-status">状態：設計済みである。Step 0（シミュレータ）から開始する</span>
-          </li>
-          <li>
-            <span class="p-name">Gatekeeper<span class="mono">WIFI CSI SENSING</span></span>
-            <p>RuView（WiFi CSI）を使った、カメラなしの見守りと防犯の仕組みである。余ったスマホを道路側に置き、人の気配を検知したときだけカメラを起動して行動を分類する。不審な場合だけ最大3枚を端末内に保存し、7日で自動削除する。外部には送信しない。</p>
-            <span class="p-status">状態：プロトタイプ（Phase 0.5a）はローカルで完成している</span>
-          </li>
-          <li>
-            <span class="p-name">ライフログ<span class="mono">ANDROID APP</span></span>
-            <p>Androidアプリである。記録は自分でオンにしたときだけ行い、記録中はアプリを閉じても記録が続く。Stay判定の確認は21件中21件で問題なかった。</p>
-            <span class="p-status">状態：初回ビルドの確認と、実機で1日使うテストが残っている</span>
-          </li>
-          <li>
-            <span class="p-name">家族年表<span class="mono">TIMELINE</span></span>
-            <p>家族の将来について考えるために作っている年表である。</p>
-            <span class="p-status">状態：運用中である</span>
-          </li>
+          <li><span class="p-name"><a href="https://zuka-career-lab.github.io/portfolio/PortfolioRu/">宮本和徳 ポートフォリオ（このページ）</a></span></li>
+          <li><span class="p-name"><a href="https://zuka-career-lab.github.io/portfolio/portfolioNI/">転職ポートフォリオ</a></span></li>
+          <li><span class="p-name"><a href="https://kazunori-miyamoto.github.io/watch-me/app/">watch-me（集中タイマー）</a></span><p><a href="https://github.com/Kazunori-Miyamoto/watch-me">GitHub: Kazunori-Miyamoto/watch-me</a></p></li>
+          <li><span class="p-name"><a href="https://kazunori-miyamoto.github.io/autcut/telop.html">AutoCut（動画編集ツール、テロップ版）</a></span><p><a href="https://kazunori-miyamoto.github.io/autcut/">AutoCut 本体</a>／<a href="https://github.com/Kazunori-Miyamoto/autcut">GitHub: Kazunori-Miyamoto/autcut</a></p></li>
+          <li><span class="p-name"><a href="https://github.com/Kazunori-Miyamoto/Gatekeeper">Gatekeeper（WiFi CSI見守り）</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/zuka-career-lab/portfolio">GitHub: zuka-career-lab/portfolio</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/zuka-career-lab/portfolioTE">GitHub: zuka-career-lab/portfolioTE</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/Kazunori-Miyamoto/testpages">GitHub: Kazunori-Miyamoto/testpages</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/Kazunori-Miyamoto/programming-zemi">GitHub: Kazunori-Miyamoto/programming-zemi</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/Kazunori-Miyamoto/my-vue-app">GitHub: Kazunori-Miyamoto/my-vue-app</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/Kazunori-Miyamoto/my-portfolio">GitHub: Kazunori-Miyamoto/my-portfolio</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/Kazunori-Miyamoto">GitHub: Kazunori-Miyamoto</a></span></li>
+          <li><span class="p-name"><a href="https://github.com/zuka-career-lab">GitHub: zuka-career-lab</a></span></li>
         </ul>
       </section>
 
@@ -404,13 +345,6 @@
           <div class="spec-row"><dt>デザイン</dt><dd><span class="val" style="white-space:normal; font-family:inherit; font-size:17px;">Nothing</span></dd><p class="note">色や装飾を少なくして、モノクロで余白を多く取るデザインが好きである。</p></div>
         </dl>
       </section>
-    </div>
-
-    <div class="closing">
-      <div class="wrap">
-        <p class="c-big">2030年までに揃えたいこと</p>
-        <p>宮本和徳。2030年までに、ある程度のお金、働き方の自由、転職先を選べる力、個人で稼げる力や仕組みの4つを揃えたいと考えている。</p>
-      </div>
     </div>
 
     <div class="wrap">
@@ -449,13 +383,7 @@
             body: "エンゲージメント領域のプロダクトマネージャー（PdM）を担当した。報告先は社長で、メンバーは年上の2名であった。仕事を一人で抱えてしまい、消耗した時期でもあった。" },
           { year: "2026", label: "2026 休職と復帰", score: 40,
             title: "休職し、復帰する",
-            body: "私傷病のため2026年4月から10月まで休職した。現在は主治医より就業に問題なしとの診断を受け、通常どおり勤務している。復帰後は地域共創事業のプロジェクトマネージャー（PjM）を担当している。" },
-          { year: "2026.12", label: "2026 相談", score: 68,
-            title: "Rubatoと42について相談する",
-            body: "松上さんに電話で相談した。42 Tokyo入学（2027年春）と、入社を2027年10月にすることについて、前向きな返事と並行勤務の提案をもらった。" },
-          { year: "2027", label: "2027 42と入社", score: 80,
-            title: "42 Tokyo入学とRubato入社（予定）",
-            body: "2027年4月14日の入学式から約5.5か月、42 Tokyoにフルコミットで通う予定である。その後、10月1日にRubatoに入社する予定である。C言語から始めて、卒業後もプログラミングを学び続ける予定である。ここはまだ予定である。" }
+            body: "私傷病のため2026年4月から10月まで休職した。現在は主治医より就業に問題なしとの診断を受け、通常どおり勤務している。復帰後は地域共創事業のプロジェクトマネージャー（PjM）を担当している。" }
         ];
 
         var svg = document.getElementById("lifeline");
