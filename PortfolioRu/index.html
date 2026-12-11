@@ -228,33 +228,10 @@
         </div>
       </section>
 
-      <!-- ============ 02 LIFELINE ============ -->
-      <section aria-labelledby="h-life">
-        <div class="sec-head">
-          <span class="sec-no dotfont">02</span>
-          <h2 id="h-life">ライフラインチャート</h2>
-          <p class="sec-sub">いつ何が起きたかを折れ線で示した。線の高さは、その時期の手応えを自分で付けた点数である。点か下のボタンを押すと、その時期の内容が表示される。</p>
-        </div>
-
-        <div class="chart-box">
-          <svg id="lifeline" viewBox="0 0 720 330" role="img" aria-label="宮本和徳のライフラインチャート。幼稚園から2027年までの転換期を結んだ折れ線グラフ"></svg>
-          <p class="chart-note">縦軸はその時期の手応え（自分の主観、100点満点）、横軸は年である。点数自体に根拠はない。起きた出来事は事実である。</p>
-        </div>
-
-        <div class="pt-btns" id="ptBtns" role="group" aria-label="転換期を選ぶ"></div>
-
-        <div class="detail" id="ptDetail" aria-live="polite">
-          <span class="d-when mono" id="dWhen"></span>
-          <h3 id="dTitle"></h3>
-          <p id="dBody"></p>
-          <div class="d-meter"><span>手応え</span><div class="meter-track"><div class="meter-fill" id="dFill"></div></div><span class="mono" id="dScore"></span></div>
-        </div>
-      </section>
-
-      <!-- ============ 03 WORK ============ -->
+      <!-- ============ 02 WORK ============ -->
       <section aria-labelledby="h-work">
         <div class="sec-head">
-          <span class="sec-no dotfont">03</span>
+          <span class="sec-no dotfont">02</span>
           <h2 id="h-work">仕事の仕方</h2>
           <p class="sec-sub">実績の数字は年表に置いた。ここでは仕事の進め方を書く。</p>
         </div>
@@ -284,10 +261,10 @@
         </ul>
       </section>
 
-      <!-- ============ 04 SENZU ============ -->
+      <!-- ============ 03 SENZU ============ -->
       <section aria-labelledby="h-senzu">
         <div class="sec-head">
-          <span class="sec-no dotfont">04</span>
+          <span class="sec-no dotfont">03</span>
           <h2 id="h-senzu">仙豆</h2>
         </div>
         <details class="senzu-toggle">
@@ -304,10 +281,10 @@
         </details>
       </section>
 
-      <!-- ============ 05 LINKS ============ -->
+      <!-- ============ 04 LINKS ============ -->
       <section aria-labelledby="h-links">
         <div class="sec-head">
-          <span class="sec-no dotfont">05</span>
+          <span class="sec-no dotfont">04</span>
           <h2 id="h-links">実績URL一覧</h2>
           <p class="sec-sub">担当した事例や取り組みが取り上げられた記事の一覧である。</p>
         </div>
@@ -326,10 +303,10 @@
         </ul>
       </section>
 
-      <!-- ============ 06 TASTE ============ -->
+      <!-- ============ 05 TASTE ============ -->
       <section aria-labelledby="h-taste">
         <div class="sec-head">
-          <span class="sec-no dotfont">06</span>
+          <span class="sec-no dotfont">05</span>
           <h2 id="h-taste">趣味と好きなもの</h2>
           <p class="sec-sub">趣味と、好きな本、映画、ゲームを並べた。</p>
         </div>
@@ -350,98 +327,5 @@
         <span class="mono">PORTFOLIO</span>
       </footer>
     </div>
-
-    <script>
-      (function () {
-        var points = [
-          { year: "幼稚園", label: "幼稚園 仙豆の夢", score: 65,
-            title: "夢は仙豆をつくること",
-            body: "幼稚園の頃の夢は、ドラゴンボールの仙豆をつくることであった。食べれば傷が治る、あの豆を本気で作りたいと思っていた。この夢が後の進路につながった。" },
-          { year: "中学", label: "中学 農学部へ", score: 60,
-            title: "先生の助言で農学部を志す",
-            body: "小学校では先生から「仙豆をつくるなら大学へ」と言われ、中学では塾の理科の先生から農学部を勧められた。農学部を目指すようになった。" },
-          { year: "2019.4", label: "2019 入学初日", score: 22,
-            title: "入学初日 — 「仙豆はできない」と言われる",
-            body: "第一志望は点数が届かず、第二志望の国立は不合格で、第三希望の名城大学農学部生物資源学科に入った。品種改良で知られる教授に相談すれば仙豆ができると思っていたが、入学初日にその教授から「仙豆はできない」と言われた。" },
-          { year: "大学", label: "大学 学費全回収", score: 78,
-            title: "「学費全回収」を目標にする",
-            body: "私立の学費を親に払ってもらっていることが申し訳なく、「学費全回収」を目標にした。授業は最前列の真ん中で受け、掲示に出た課外活動にはすべて申し込んだ。お金につながりそうな機会にはできるだけ参加した。この時期に、のちにRubato代表となる松上さんにもお世話になった。" },
-          { year: "学生時代", label: "学生時代 トリイと八丈島", score: 72,
-            title: "総合戦闘力を高める",
-            body: "トリイ株式会社ではヒアリングから販売まで担い、必要なプログラミングは自主的に学んだ。八丈島では一人で現地に入り、仲間を増やして協力を得ながら進めた。学生時代の活動は、総合戦闘力を高めるための経験として捉えている。" },
-          { year: "2023", label: "2023 入社", score: 66,
-            title: "ミテモに新卒入社",
-            body: "2023年4月、ミテモ株式会社（インソースグループ）に入社した。仙豆は作れなかったが、教育の仕事なら何か変えられるかもしれないと思い、選んだ。最初は研修運営と新卒採用インターンシップの企画を担当した。" },
-          { year: "2024–25", label: "2024–25 法人営業", score: 88,
-            title: "法人営業を担当する",
-            body: "法人研修の法人営業を担当した。施策を決める人事と受ける現場の双方の話を聞き、合意をつくることを大事にした。大手製薬メーカーの案件は失注したが、その姿勢が社長に評価され、後のプロダクトマネージャー（PdM）指名につながった。" },
-          { year: "2025–26", label: "2025–26 最年少PdM", score: 74,
-            title: "最年少プロダクトマネージャー（PdM）になる",
-            body: "エンゲージメント領域のプロダクトマネージャー（PdM）を担当した。報告先は社長で、メンバーは年上の2名であった。仕事を一人で抱えてしまい、消耗した時期でもあった。" },
-          { year: "2026", label: "2026 休職と復帰", score: 40,
-            title: "休職し、復帰する",
-            body: "私傷病のため2026年4月から10月まで休職した。現在は主治医より就業に問題なしとの診断を受け、通常どおり勤務している。復帰後は地域共創事業のプロジェクトマネージャー（PjM）を担当している。" }
-        ];
-
-        var svg = document.getElementById("lifeline");
-        var btns = document.getElementById("ptBtns");
-        var NS = "http://www.w3.org/2000/svg";
-        var W = 720, H = 330, PL = 46, PR = 20, PT = 26, PB = 44;
-        var iw = W - PL - PR, ih = H - PT - PB;
-        function X(i) { return PL + (iw * i) / (points.length - 1); }
-        function Y(s) { return PT + ih * (1 - s / 100); }
-        function el(name, attrs) {
-          var e = document.createElementNS(NS, name);
-          for (var k in attrs) e.setAttribute(k, attrs[k]);
-          return e;
-        }
-        var ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#0a0a0a";
-        var hair = getComputedStyle(document.documentElement).getPropertyValue("--hair").trim() || "#d9d9d9";
-        var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#ffffff";
-
-        [0, 50, 100].forEach(function (v) {
-          svg.appendChild(el("line", { x1: PL, x2: W - PR, y1: Y(v), y2: Y(v), stroke: hair, "stroke-width": 1, "stroke-dasharray": "3 5" }));
-          var t = el("text", { x: PL - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#8a8a8a", "font-family": "monospace" });
-          t.textContent = v; svg.appendChild(t);
-        });
-        var d = points.map(function (p, i) { return (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(p.score).toFixed(1); }).join(" ");
-        svg.appendChild(el("path", { d: d, fill: "none", stroke: ink, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-        points.forEach(function (p, i) {
-          var g = el("g", { "class": "pt-dot", tabindex: 0, role: "button", "aria-label": p.label + "：" + p.title });
-          g.appendChild(el("circle", { cx: X(i), cy: Y(p.score), r: 16, fill: "transparent" }));
-          var c = el("circle", { cx: X(i), cy: Y(p.score), r: 6.5, fill: bg, stroke: ink, "stroke-width": 2.5, "data-dot": i });
-          g.appendChild(c);
-          var t = el("text", { x: X(i), y: H - 18, "text-anchor": "middle", "font-size": 12.5, fill: ink, "font-weight": 700 });
-          t.textContent = p.year; g.appendChild(t);
-          var s = el("text", { x: X(i), y: Y(p.score) - 14, "text-anchor": "middle", "font-size": 12, fill: "#8a8a8a", "font-family": "monospace" });
-          s.textContent = p.score; g.appendChild(s);
-          g.addEventListener("click", function () { select(i, true); });
-          g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(i, true); } });
-          svg.appendChild(g);
-        });
-
-        var btnEls = points.map(function (p, i) {
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "pt-btn"; b.textContent = p.label;
-          b.setAttribute("aria-pressed", "false");
-          b.addEventListener("click", function () { select(i, true); });
-          btns.appendChild(b);
-          return b;
-        });
-
-        var dots = svg.querySelectorAll("[data-dot]");
-        function select(i, scroll) {
-          var p = points[i];
-          document.getElementById("dWhen").textContent = p.label.toUpperCase();
-          document.getElementById("dTitle").textContent = p.title;
-          document.getElementById("dBody").textContent = p.body;
-          document.getElementById("dFill").style.width = p.score + "%";
-          document.getElementById("dScore").textContent = p.score + " / 100";
-          btnEls.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
-          dots.forEach(function (c, j) { c.setAttribute("fill", j === i ? ink : bg); c.setAttribute("r", j === i ? 8.5 : 6.5); });
-        }
-        select(3, false);
-      })();
-    </script>
   </body>
 </html>
